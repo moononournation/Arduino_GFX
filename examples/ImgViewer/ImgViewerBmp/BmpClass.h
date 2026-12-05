@@ -33,6 +33,9 @@ public:
 
         getbmpparms(f);
 
+        Serial.print(F("bmtype: "));
+        Serial.println(bmtype);
+
         // validate bitmap
         if ((bmtype == 19778) && (bmwidth > 0) && (bmheight > 0) && (bmbpp > 0))
         {
@@ -50,6 +53,7 @@ public:
             }
             if (bmbpp < 9)
             {
+                Serial.println(F("bmbpp < 9."));
                 bmplt = (uint16_t *)malloc(bmpltsize * 2);
                 if (!bmplt)
                 {
@@ -61,11 +65,13 @@ public:
             }
             else if (bmbpp == 16)
             {
+                Serial.println(F("bmbpp == 16."));
                 // TODO: bpp 16 should have 3 pixel types
                 drawbmRgb565(f, u, v, xend);
             }
             else
             {
+                Serial.println(F("bmbpp should be 24."));
                 drawbmtrue(f, u, v, xend);
             }
             free(bmpRow);
@@ -140,7 +146,7 @@ private:
         {
             ystart = bmheight - _heightLimit; // don't draw if it's outside screen
         }
-        Serial.println(xend);
+        // Serial.println(xend);
         for (y = ystart; y < bmheight; y++)
         {                                     // invert in calculation (y=0 is bottom)
             f->seek(bmdataptr + (y * bmbpl)); // seek at start of line
