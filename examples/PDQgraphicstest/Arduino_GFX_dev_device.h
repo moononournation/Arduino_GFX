@@ -24,6 +24,7 @@
 // #define ESP32_S3_EYE
 // #define ESP32_S3_RGB
 // #define ESP32_S3_RPI_DPI
+// #define ESP32_S31_KORVO_1 // ESP32-S31-Korvo-1 + ESP32-S3-LCD-EV-Board-SUB3 (4.3" 800x480 RGB)
 // #define ESP32S3_2_1_TP
 // #define GS_T3E // Golden Security GS-T3E
 // #define IBUBLY
@@ -507,6 +508,22 @@ Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
     0 /* de_idle_high */, 0 /* pclk_idle_high */, 0 /* bounce_buffer_size_px */);
 Arduino_RGB_Display *gfx = new Arduino_RGB_Display(
     1024 /* width */, 600 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */);
+
+#elif defined(ESP32_S31_KORVO_1)
+#define GFX_DEV_DEVICE ESP32_S31_KORVO_1
+// ST7262E43 panel needs no init sequence; backlight is always on (not wired to the S31)
+#define RGB_PANEL
+Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
+    43 /* DE */, 45 /* VSYNC */, 44 /* HSYNC */, 40 /* PCLK */,
+    19 /* R0 */, 33 /* R1 */, 34 /* R2 */, 35 /* R3 */, 36 /* R4 */,
+    13 /* G0 */, 14 /* G1 */, 15 /* G2 */, 16 /* G3 */, 17 /* G4 */, 18 /* G5 */,
+    8 /* B0 */, 9 /* B1 */, 10 /* B2 */, 11 /* B3 */, 12 /* B4 */,
+    0 /* hsync_polarity */, 20 /* hsync_front_porch */, 1 /* hsync_pulse_width */, 40 /* hsync_back_porch */,
+    0 /* vsync_polarity */, 5 /* vsync_front_porch */, 1 /* vsync_pulse_width */, 10 /* vsync_back_porch */,
+    1 /* pclk_active_neg */, 16000000 /* prefer_speed */, false /* useBigEndian */,
+    0 /* de_idle_high */, 0 /* pclk_idle_high */, 8000 /* bounce_buffer_size_px */);
+Arduino_RGB_Display *gfx = new Arduino_RGB_Display(
+    800 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */);
 
 #elif defined(ESP32S3_2_1_TP)
 #define GFX_DEV_DEVICE ESP32S3_2_1_TP
