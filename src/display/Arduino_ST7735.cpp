@@ -111,6 +111,18 @@ void Arduino_ST7735::setRotation(uint8_t r)
   case 3:
     r = ST7735_MADCTL_MX | ST7735_MADCTL_MV | (_bgr ? ST7735_MADCTL_BGR : ST7735_MADCTL_RGB);
     break;
+  case 4:
+    r = ST7735_MADCTL_MY | (_bgr ? ST7735_MADCTL_BGR : ST7735_MADCTL_RGB);
+    break;
+  case 5:
+    r = ST7735_MADCTL_MV | (_bgr ? ST7735_MADCTL_BGR : ST7735_MADCTL_RGB);
+    break;
+  case 6:
+    r = ST7735_MADCTL_MX | (_bgr ? ST7735_MADCTL_BGR : ST7735_MADCTL_RGB);
+    break;
+  case 7:
+    r = ST7735_MADCTL_MX | ST7735_MADCTL_MY | ST7735_MADCTL_MV | (_bgr ? ST7735_MADCTL_BGR : ST7735_MADCTL_RGB);
+    break;
   default: // case 0:
     r = ST7735_MADCTL_MX | ST7735_MADCTL_MY | (_bgr ? ST7735_MADCTL_BGR : ST7735_MADCTL_RGB);
     break;
