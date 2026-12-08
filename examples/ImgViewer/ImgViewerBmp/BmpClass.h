@@ -34,7 +34,13 @@ public:
         getbmpparms(f);
 
         Serial.print(F("bmtype: "));
-        Serial.println(bmtype);
+        Serial.print(bmtype);
+        Serial.print(F(", bmwidth: "));
+        Serial.print(bmwidth);
+        Serial.print(F(", bmheight: "));
+        Serial.print(bmheight);
+        Serial.print(F(", bmbpp: "));
+        Serial.println(bmbpp);
 
         // validate bitmap
         if ((bmtype == 19778) && (bmwidth > 0) && (bmheight > 0) && (bmbpp > 0))
@@ -53,7 +59,7 @@ public:
             }
             if (bmbpp < 9)
             {
-                Serial.println(F("bmbpp < 9."));
+                // Serial.println(F("bmbpp < 9."));
                 bmplt = (uint16_t *)malloc(bmpltsize * 2);
                 if (!bmplt)
                 {
@@ -65,13 +71,13 @@ public:
             }
             else if (bmbpp == 16)
             {
-                Serial.println(F("bmbpp == 16."));
+                // Serial.println(F("bmbpp == 16."));
                 // TODO: bpp 16 should have 3 pixel types
                 drawbmRgb565(f, u, v, xend);
             }
             else
             {
-                Serial.println(F("bmbpp should be 24."));
+                // Serial.println(F("bmbpp should be 24."));
                 drawbmtrue(f, u, v, xend);
             }
             free(bmpRow);
@@ -139,7 +145,6 @@ private:
     {
         int16_t i, ystart;
         uint32_t x, y;
-        byte lo, hi;
         bmbpl = ((bmbpp * bmwidth + 31) / 32) * 4; // bytes per line, due to 32bit chunks
         ystart = 0;
         if (bmheight > _heightLimit)
@@ -147,23 +152,34 @@ private:
             ystart = bmheight - _heightLimit; // don't draw if it's outside screen
         }
         // Serial.println(xend);
-        for (y = ystart; y < bmheight; y++)
-        {                                     // invert in calculation (y=0 is bottom)
-            f->seek(bmdataptr + (y * bmbpl)); // seek at start of line
-            for (x = 0; x < xend; x++)
+        int16_t offset = bmdataptr;
+        if (_useBigEndian)
+        {
+            byte lo, hi;
+            // invert in calculation (y=0 is bottom)
+            for (y = ystart; y < bmheight; y++)
             {
-                lo = f->read();
-                hi = f->read();
-                if (_useBigEndian)
+                f->seek(offset); // seek at start of line
+                for (x = 0; x < xend; x++)
                 {
+                    lo = f->read();
+                    hi = f->read();
                     bmpRow[x] = hi | lo << 8;
                 }
-                else
-                {
-                    bmpRow[x] = lo | hi << 8;
-                }
+                _bmpDrawCallback(u, v + bmheight - 1 - y, bmpRow, xend, 1);
+                offset += bmbpl;
             }
-            _bmpDrawCallback(u, v + bmheight - 1 - y, bmpRow, xend, 1);
+        }
+        else
+        {
+            for (y = ystart; y < bmheight; y++)
+            {
+                uint8_t *b = (uint8_t *)bmpRow;
+                f->seek(offset); // seek at start of line
+                f->read(b, xend << 1);
+                _bmpDrawCallback(u, v + bmheight - 1 - y, bmpRow, xend, 1);
+                offset += bmbpl;
+            }
         }
     }
 
@@ -214,7 +230,9 @@ private:
         bmheight = 0;
         bmbpp = 0;
         bmpltsize = 0;
-        if ((bmhdrsize == 0x28) || (bmhdrsize == 0x38))
+        // Serial.print(F("bmhdrsize: "));
+        // Serial.println(bmhdrsize);
+        if ((bmhdrsize == 0x28) || (bmhdrsize == 0x38) || (bmhdrsize == 0x7C))
         {
             bmwidth = h[18] + (h[19] << 8);   // width
             bmheight = h[22] + (h[23] << 8);  // height
