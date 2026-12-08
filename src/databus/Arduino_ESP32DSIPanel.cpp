@@ -66,6 +66,13 @@ bool Arduino_ESP32DSIPanel::begin(int16_t w, int16_t h, int32_t speed, const lcd
       .dpi_clock_freq_mhz = speed / 1000000,
 #if (ESP_ARDUINO_VERSION_MAJOR <= 3)
       .pixel_format = LCD_COLOR_PIXEL_FORMAT_RGB565,
+#else
+      // ESP-IDF 6 replaced pixel_format with in/out colour formats, both of type lcd_color_format_t
+      // (a FourCC enum). Without them the aggregate initialiser leaves both at 0, i.e. colour format
+      // 0x00000000, which esp_lcd_new_panel_dpi() accepts - and the panel then reads the framebuffer
+      // with the wrong bytes per pixel.
+      .in_color_format = LCD_COLOR_FMT_RGB565,
+      .out_color_format = LCD_COLOR_FMT_RGB565,
 #endif
       .num_fbs = 1,
       .video_timing = {
