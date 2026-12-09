@@ -218,10 +218,7 @@ private:
         byte h[48]; // header is 54 bytes typically, but we don't need it all
         int16_t i;
         f->seek(0); // set start of file
-        for (i = 0; i < 48; i++)
-        {
-            h[i] = f->read(); // read header
-        }
+        f->read(h, 48); // read header
         bmtype = h[0] + (h[1] << 8);      // offset 0 'BM'
         bmdataptr = h[10] + (h[11] << 8); // offset 0xA pointer to image data
         bmhdrsize = h[14] + (h[15] << 8); // dib header size (0x28 is usual)
