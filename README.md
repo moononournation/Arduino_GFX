@@ -424,6 +424,7 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel are only supported by arduino-esp32 v2.x
 - R61529 320x480 (8-bit/16-bit Parallel) [[demo video](https://youtu.be/s93gxjbIAT8)]
 - Raspberry Pi DPI Display (RPi_DPI_RGBPanel) Any Resolution [[demo video](https://youtube.com/shorts/IqQEq-VLVwI)]
 - SEPS525 160x128 [[demo video](https://youtu.be/tlmvFBHYv-k)]
+- SPI2HDMI 640x480 / 1280x720 HDMI output (Sipeed SPI/QSPI to HDMI bridge module) [[wiki](https://wiki.sipeed.com/spi2hdmi)]
 - SSD1283A 130x130 [[demo video](https://youtu.be/OrIchaRikiQ)]
 - SSD1331 96x64 [[demo video](https://youtu.be/v20b1A_KDcQ)]
 - SSD1351 128x128 [[demo video](https://youtu.be/5TIM-qMVBNQ)]
