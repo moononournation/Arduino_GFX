@@ -8,7 +8,7 @@
  * Setup steps:
  * 1. Change your LCD parameters in Arduino_GFX setting
  * 2. Convert image to BMP with ImageMagick:
- *    magick input.jpg -resize 240x320^ -gravity Center -extent 240x320 -alpha off -define bmp:subtype=RGB565 BMP3:output.bmp
+ *    magick input.jpg -resize 240x320^ -gravity Center -extent 240x320 -alpha off -compress none -define bmp:subtype=RGB565 output.bmp
  * 3. Upload BMP file
  *   FFat (ESP32):
  *     upload FFat (FatFS) data with ESP32 Sketch Data Upload:
